@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI Logo Remover — Frame-by-Frame Video Watermark Removal | Talha Riaz</title>
+  <meta name="description" content="Remove logos and watermarks from videos frame-by-frame using AI-powered inpainting. Upload, detect, and export HD video — free, private, runs in your browser." />
+  <link rel="stylesheet" href="style.css?v=3.0" />
+</head>
+<body>
+
+  <!-- ═══════════════════ NAVBAR ═══════════════════ -->
+  <header class="navbar">
+    <div class="container">
+      <a href="https://bytalhar.com" class="navbar-brand" target="_blank">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+          <polyline points="2 17 12 22 22 17"></polyline>
+          <polyline points="2 12 12 17 22 12"></polyline>
+        </svg>
+        Talha Riaz
+      </a>
+      <nav>
+        <ul class="nav-links">
+          <li><a href="https://bytalhar.com/#Work" class="nav-link" target="_blank">Work</a></li>
+          <li><a href="https://bytalhar.com/#Services" class="nav-link" target="_blank">Services</a></li>
+          <li><a href="https://bytalhar.com" class="nav-link" target="_blank">Portfolio</a></li>
+          <li><a href="https://contra.com/talha_riaz_h13wgfhq" class="btn-nav" target="_blank">Hire me</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- ═══════════════════ HERO ═══════════════════ -->
+    <section class="hero section">
+      <div class="container">
+        <div class="hero-badge">
+          <span class="badge-number">01</span>
+          <span class="badge-dot"></span>
+          <span>AI Tool</span>
+        </div>
+        <h1 class="heading-xl">Frame-by-Frame<br />Video Logo Remover.</h1>
+        <p class="body-text">
+          Upload your video — the AI auto-detects the logo, removes or blurs it frame-by-frame, and exports in the same HD quality with audio intact.
+        </p>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ UPLOAD ═══════════════════ -->
+    <section class="upload-section section" id="upload-section">
+      <div class="container">
+        <div class="upload-area" id="upload-area">
+          <div class="upload-content">
+            <svg class="upload-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            <div class="upload-title">Drop your video here, or click to browse</div>
+            <div class="upload-subtitle">Supports HD and 4K videos up to 500 MB</div>
+            <div class="upload-formats">
+              <span class="format-tag">MP4</span>
+              <span class="format-tag">WebM</span>
+              <span class="format-tag">MOV</span>
+              <span class="format-tag">AVI</span>
+            </div>
+          </div>
+          <input type="file" id="video-input" accept="video/*" />
+        </div>
+
+        <div class="video-info" id="video-info">
+          <div class="video-info-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="23 7 16 12 23 17 23 7"></polygon>
+              <rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect>
+            </svg>
+          </div>
+          <div class="video-info-details">
+            <div class="video-info-name" id="video-name">—</div>
+            <div class="video-info-meta">
+              <span id="video-resolution">—</span>
+              <span id="video-duration">—</span>
+              <span id="video-size">—</span>
+            </div>
+          </div>
+          <button class="video-info-remove" id="video-remove" title="Remove video">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="18" y1="6" x2="6" y2="18"></line>
+              <line x1="6" y1="6" x2="18" y2="18"></line>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ DETECTION ═══════════════════ -->
+    <section class="detection-section" id="detection-section">
+      <div class="container">
+        <div class="processing-card">
+          <div class="processing-spinner"></div>
+          <div class="processing-title">Detecting logo…</div>
+          <div class="processing-subtitle" id="detection-subtitle">Scanning frames for static overlays</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ EDITOR ═══════════════════ -->
+    <section class="editor-section" id="editor-section">
+      <div class="container">
+        <!-- Detection result banner -->
+        <div class="detection-banner" id="detection-banner">
+          <svg class="detection-banner-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 22c5.523 0 10-4.477 10-10S17.523 2 12 2 2 6.477 2 12s4.477 10 10 10z"></path>
+            <path d="M9 12l2 2 4-4"></path>
+          </svg>
+          <span id="detection-banner-text">Logo detected! Adjust the selection if needed.</span>
+        </div>
+
+        <div class="editor-header">
+          <div class="step-badge">
+            <span class="step-num">02</span>
+            <span>Select mode &amp; region</span>
+          </div>
+
+          <!-- Mode Toggle -->
+          <div class="mode-toggle" id="mode-toggle">
+            <button class="mode-btn active" data-mode="remove" id="mode-remove">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="18" y1="6" x2="6" y2="18"></line>
+                <line x1="6" y1="6" x2="18" y2="18"></line>
+              </svg>
+              Remove
+            </button>
+            <button class="mode-btn" data-mode="blur" id="mode-blur">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <circle cx="12" cy="12" r="4"></circle>
+              </svg>
+              Blur
+            </button>
+          </div>
+        </div>
+
+        <!-- Brush Controls (visible in blur mode) -->
+        <div class="brush-controls" id="brush-controls">
+          <label for="brush-size">Brush Size</label>
+          <input type="range" id="brush-size" min="10" max="120" value="40" />
+          <span class="brush-size-label" id="brush-size-label">40px</span>
+          <button class="btn-clear-brush" id="btn-clear-brush">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            Clear Brush
+          </button>
+        </div>
+
+        <!-- Canvas -->
+        <div class="canvas-container" id="canvas-container">
+          <canvas id="video-canvas"></canvas>
+          <canvas id="mask-canvas"></canvas>
+          <!-- Bounding box overlay (remove mode) -->
+          <div class="bbox-overlay" id="bbox-overlay">
+            <div class="bbox-handle tl" data-handle="tl"></div>
+            <div class="bbox-handle tr" data-handle="tr"></div>
+            <div class="bbox-handle bl" data-handle="bl"></div>
+            <div class="bbox-handle br" data-handle="br"></div>
+          </div>
+          <div class="canvas-hint" id="canvas-hint">Click and drag to select the logo region</div>
+          <!-- Brush cursor (blur mode) -->
+          <div class="brush-cursor" id="brush-cursor"></div>
+        </div>
+
+        <!-- Action buttons -->
+        <div class="editor-footer">
+          <button class="btn-secondary" id="btn-reset">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="1 4 1 10 7 10"></polyline>
+              <path d="M3.51 15a9 9 0 1 0 2.13-9.36L1 10"></path>
+            </svg>
+            Reset
+          </button>
+          <button class="btn-primary" id="btn-process" disabled>
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <polygon points="5 3 19 12 5 21 5 3"></polygon>
+            </svg>
+            <span id="btn-process-label">Remove Logo</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ PROCESSING ═══════════════════ -->
+    <section class="processing-section" id="processing-section">
+      <div class="container">
+        <div class="processing-card">
+          <div class="processing-spinner"></div>
+          <div class="processing-title" id="processing-title">Removing logo…</div>
+          <div class="processing-subtitle" id="processing-subtitle">Inpainting frame by frame at full resolution</div>
+          <div class="progress-bar-track">
+            <div class="progress-bar-fill" id="progress-fill"></div>
+          </div>
+          <div class="progress-stats">
+            <span>Frame <span class="progress-stat-value" id="progress-frame">0 / 0</span></span>
+            <span>Progress <span class="progress-stat-value" id="progress-percent">0%</span></span>
+            <span>ETA <span class="progress-stat-value" id="progress-eta">Calculating…</span></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ═══════════════════ RESULT ═══════════════════ -->
+    <section class="result-section" id="result-section">
+      <div class="container">
+        <div class="result-header">
+          <div class="result-success-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="20 6 9 17 4 12"></polyline>
+            </svg>
+          </div>
+          <h2 class="heading-lg">Logo removed successfully!</h2>
+          <p class="body-text" style="margin: 8px auto 0;">Your processed video is ready. Compare the results below.</p>
+          <div class="output-specs" id="output-specs">
+            <span class="spec-tag" id="spec-format">MP4</span>
+            <span class="spec-tag" id="spec-resolution">1920×1080</span>
+            <span class="spec-tag" id="spec-quality">HD</span>
+            <span class="spec-tag" id="spec-size">—</span>
+          </div>
+        </div>
+
+        <div class="comparison-container" id="comparison-container">
+          <div class="comparison-panel">
+            <div class="comparison-label"><span class="dot original"></span> Original</div>
+            <video id="original-video" controls muted loop></video>
+          </div>
+          <div class="comparison-panel">
+            <div class="comparison-label"><span class="dot processed"></span> Processed</div>
+            <video id="processed-video" controls muted loop></video>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button class="btn-success" id="btn-download">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Download HD Video
+          </button>
+          <button class="btn-secondary" id="btn-new">
+            <svg class="btn-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="12" y1="5" x2="12" y2="19"></line>
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+            </svg>
+            Process Another Video
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <p class="footer-text">Built by <a href="https://bytalhar.com" class="footer-link" target="_blank">Talha Riaz</a> — Designer, Developer, Explorer.</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast"></div>
+  <video id="source-video" style="display:none;" preload="auto" crossorigin="anonymous"></video>
+
+  <script src="app.js?v=3.4"></script>
+</body>
+</html>

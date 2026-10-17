@@ -1,0 +1,41 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.dylib
+*.dll
+
+# C build artifacts
+*.o
+*.obj
+*.a
+*.lib
+
+# Environments & packages
+.venv/
+venv/
+ENV/
+env/
+node_modules/
+
+# Temporary video outputs and caches
+*.mp4
+*.avi
+*.mov
+*.mkv
+*.webm
+*.png.bak
+*.mask.png
+*_cleaned.mp4
+output/
+dist/
+temp/
+tmp/
+
+# OS and Editor metadata
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
