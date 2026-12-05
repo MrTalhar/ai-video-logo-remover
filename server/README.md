@@ -22,6 +22,15 @@ pip install iopaint                           # the AI backend
 
 The first `iopaint` run downloads model weights (LaMa ≈ 200 MB) and caches them.
 
+## Tests
+
+```bash
+pip install pytest
+python -m pytest server/tests
+```
+
+The tests use synthetic frames, so they need no video, ffmpeg or model.
+
 ## Use
 
 ```bash
